@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ارمنی بیاموز — ArīLearn</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/estedad" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5EFE0;
+    --dark: #1A120B;
+    --red: #C0392B;
+    --terracotta: #B5502A;
+    --gold: #D4A843;
+    --blue: #2E5F8A;
+    --soft: #EDE3D0;
+    --card: #FFFFFF;
+    --violet: #8B6FD4;
+    --violet-light: #B89FE8;
+    --blue-light: #7EB3F5;
+    --muted: rgba(26,18,11,0.55);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'Estedad', sans-serif;
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  body.en {
+    direction: ltr;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; inset-inline: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 56px;
+    background: rgba(245,239,224,0.93);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(74,127,212,0.12);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem; font-weight: 900;
+    color: var(--red);
+    letter-spacing: -0.5px;
+    direction: ltr;
+  }
+  .nav-logo span { color: var(--dark); }
+
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--dark);
+    font-size: 0.88rem; font-weight: 500;
+    opacity: 0.65; transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--red); }
+
+  .lang-toggle {
+    display: flex; align-items: center;
+    background: var(--soft); border-radius: 30px;
+    padding: 4px; gap: 2px;
+    border: 1px solid rgba(192,57,43,0.15);
+  }
+
+  .lang-btn {
+    padding: 6px 14px; border-radius: 24px;
+    font-size: 0.78rem; font-weight: 600;
+    cursor: pointer; border: none;
+    background: transparent; color: var(--muted);
+    transition: all 0.2s;
+    font-family: 'Estedad', sans-serif;
+  }
+  .lang-btn.active {
+    background: var(--red); color: white;
+    box-shadow: 0 2px 8px rgba(192,57,43,0.3);
+  }
+
+  .nav-cta {
+    background: var(--red);
+    color: #fff !important; opacity: 1 !important;
+    padding: 10px 24px; border-radius: 40px;
+    font-size: 0.85rem; font-weight: 600;
+    transition: transform 0.2s, background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--terracotta) !important; transform: translateY(-2px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse at 15% 70%, rgba(139,111,212,0.1) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 20%, rgba(74,127,212,0.1) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 100%, rgba(126,179,245,0.07) 0%, transparent 40%);
+  }
+
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 56px 60px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(139,111,212,0.1);
+    border: 1px solid rgba(139,111,212,0.25);
+    border-radius: 30px; padding: 6px 16px;
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--violet); margin-bottom: 28px;
+    width: fit-content;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--dark); margin-bottom: 8px;
+  }
+
+  .hero-title .arm-word {
+    display: block;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: italic;
+  }
+
+  .hero-sub-fa {
+    font-size: 1.05rem; line-height: 1.85;
+    color: var(--muted); max-width: 420px;
+    margin: 20px 0 36px;
+    font-family: 'Vazirmatn', sans-serif;
+  }
+
+  body.en .hero-sub-fa { font-family: 'DM Sans', sans-serif; line-height: 1.7; }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    color: #fff; padding: 15px 34px; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(139,111,212,0.35);
+    font-family: inherit; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(139,111,212,0.45); }
+
+  .btn-secondary {
+    background: white; color: var(--dark);
+    padding: 15px 34px; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; border: 1.5px solid rgba(74,127,212,0.25);
+    cursor: pointer; transition: all 0.2s;
+    font-family: inherit; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--violet); color: var(--violet); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 36px; flex-wrap: wrap;
+    margin-top: 48px; padding-top: 36px;
+    border-top: 1px solid rgba(74,127,212,0.12);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-visual-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(145deg, #5B8FE8 0%, var(--violet) 55%, #6A4FB5 100%);
+  }
+
+  .hero-circles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-circles::before {
+    content: '';
+    position: absolute; top: 10%; right: 10%;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.15);
+  }
+  .hero-circles::after {
+    content: '';
+    position: absolute; bottom: 15%; left: 15%;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .float-card {
+    position: relative; z-index: 2;
+    background: rgba(255,255,255,0.13);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 28px; padding: 38px;
+    width: 300px; color: white;
+    animation: float 6s ease-in-out infinite;
+    direction: ltr;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  .fc-flag { font-size: 2.2rem; margin-bottom: 14px; }
+  .fc-arm {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem; font-weight: 700; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .fc-fa { font-size: 1rem; opacity: 0.8; margin-bottom: 4px; font-family: 'Vazirmatn', sans-serif; }
+  .fc-en { font-size: 0.82rem; opacity: 0.55; font-style: italic; margin-bottom: 22px; }
+  .fc-bar { height: 4px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
+  .fc-fill {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, #A8C8FF, #D4BEFF);
+    border-radius: 4px;
+    animation: fillBar 2s ease 0.7s forwards;
+  }
+  @keyframes fillBar { to { width: 68%; } }
+  .fc-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.7rem; opacity: 0.6; margin-top: 6px;
+  }
+
+  /* ── SECTIONS ── */
+  .section { padding: 96px 56px; }
+
+  .sec-tag {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--violet); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sec-tag::before {
+    content: ''; display: block;
+    width: 24px; height: 2px;
+    background: var(--violet);
+  }
+  body[dir="rtl"] .sec-tag::before { order: 1; }
+
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+    font-weight: 900; line-height: 1.15; color: var(--dark);
+  }
+
+  .sec-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 56px; gap: 24px;
+  }
+  .sec-desc { font-size: 0.92rem; line-height: 1.75; color: var(--muted); max-width: 340px; text-align: left; }
+  body[dir="rtl"] .sec-desc { text-align: right; }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: white; border-radius: 20px; padding: 30px;
+    border: 1px solid rgba(74,127,212,0.1);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .feature-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(139,111,212,0.13); }
+
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 18px;
+    background: linear-gradient(135deg, rgba(74,127,212,0.1), rgba(139,111,212,0.15));
+  }
+  .feature-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
+  .feature-desc { font-size: 0.85rem; line-height: 1.7; color: var(--muted); }
+
+  /* ── ALPHABET ── */
+  .alpha-section { background: white; }
+
+  .alpha-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 10px;
+  }
+
+  .ltr-card {
+    background: var(--bg); border: 1px solid rgba(74,127,212,0.1);
+    border-radius: 16px; padding: 14px 10px;
+    text-align: center; cursor: pointer;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .ltr-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .ltr-card:hover::before { opacity: 1; }
+  .ltr-card:hover .la, .ltr-card:hover .ll, .ltr-card:hover .ls { color: white !important; opacity: 1; }
+  .ltr-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(139,111,212,0.28); }
+
+  .la { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--violet); position: relative; z-index: 1; line-height: 1; margin-bottom: 4px; transition: color 0.25s; direction: ltr; }
+  .ll { font-size: 0.72rem; font-weight: 600; color: var(--muted); position: relative; z-index: 1; transition: color 0.25s; direction: ltr; }
+  .ls { font-size: 0.62rem; color: rgba(26,27,58,0.3); position: relative; z-index: 1; margin-top: 2px; font-style: italic; transition: color 0.25s; direction: ltr; }
+
+  /* ── LESSONS ── */
+  .lessons-section { background: var(--dark); }
+  .lessons-section .sec-tag { color: var(--blue-light); }
+  .lessons-section .sec-title { color: white; }
+  .lessons-section .sec-desc { color: rgba(255,255,255,0.4); }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+
+  .lesson-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 28px; cursor: pointer;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .lesson-card::after {
+    content: ''; position: absolute; bottom: 0; inset-inline: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--violet));
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 0.3s;
+  }
+  body.en .lesson-card::after { transform-origin: left; }
+  .lesson-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-4px); }
+  .lesson-card:hover::after { transform: scaleX(1); }
+
+  .lv-badge {
+    display: inline-block;
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 18px;
+  }
+  .lv-beginner { background: rgba(74,127,212,0.2); color: #7EB3F5; }
+  .lv-inter { background: rgba(139,111,212,0.2); color: #C4AEFF; }
+  .lv-adv { background: rgba(184,159,232,0.15); color: #E0D0FF; }
+
+  .lesson-icon { font-size: 2.2rem; margin-bottom: 14px; }
+  .lesson-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: white; margin-bottom: 8px; }
+  .lesson-desc { font-size: 0.87rem; line-height: 1.65; color: rgba(255,255,255,0.42); margin-bottom: 22px; }
+  .lesson-meta { display: flex; gap: 14px; font-size: 0.76rem; color: rgba(255,255,255,0.3); flex-wrap: wrap; }
+
+  /* Progress */
+  .progress-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 36px; margin-top: 40px;
+  }
+  .progress-box-title { color: white; font-size: 1rem; font-weight: 700; margin-bottom: 28px; }
+  .prog-item { margin-bottom: 20px; }
+  .prog-item:last-child { margin-bottom: 0; }
+  .prog-hd { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .prog-name { font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+  .prog-pct { font-size: 0.8rem; font-weight: 700; color: var(--blue-light); }
+  .prog-track { height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--blue-light), var(--violet-light)); border-radius: 3px; }
+
+  /* ── PHRASES ── */
+  .phrases-section { background: var(--soft); }
+
+  .phrases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+  }
+
+  .phrase-card {
+    background: white; border-radius: 18px; padding: 26px;
+    border: 1px solid rgba(74,127,212,0.08);
+    transition: all 0.25s; cursor: pointer;
+  }
+  .phrase-card:hover { box-shadow: 0 12px 32px rgba(139,111,212,0.14); transform: translateY(-3px); }
+
+  .phrase-cat {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 14px;
+  }
+  .phrase-arm { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; direction: ltr; text-align: left; }
+  .phrase-trans { font-size: 0.78rem; color: var(--muted); font-style: italic; margin-bottom: 8px; direction: ltr; }
+  .phrase-fa { font-size: 0.95rem; color: rgba(26,27,58,0.7); font-weight: 600; }
+  .phrase-en { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+  .phrase-play {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--soft); display: flex; align-items: center; justify-content: center;
+    margin-top: 14px; font-size: 0.75rem; cursor: pointer;
+    transition: all 0.2s; color: var(--blue);
+  }
+  .phrase-card:hover .phrase-play { background: var(--violet); color: white; }
+
+  /* ── QUIZ ── */
+  .quiz-section {
+    background: linear-gradient(135deg, #4A7FD4 0%, #7B5FD4 50%, #5B3FA8 100%);
+    padding: 96px 56px; text-align: center; position: relative; overflow: hidden;
+  }
+  .quiz-section::before {
+    content: 'Ա';
+    position: absolute; top: -60px; left: 4%;
+    font-family: 'Playfair Display', serif;
+    font-size: 30rem; font-weight: 900;
+    color: rgba(255,255,255,0.04); pointer-events: none;
+    line-height: 1; direction: ltr;
+  }
+
+  .quiz-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 900; color: white; margin-bottom: 16px;
+  }
+  .quiz-subtitle { font-size: 1rem; color: rgba(255,255,255,0.65); max-width: 460px; margin: 0 auto 44px; line-height: 1.7; }
+
+  .quiz-box {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 24px; padding: 44px;
+    max-width: 520px; margin: 0 auto;
+    position: relative; z-index: 1; direction: ltr;
+  }
+  .quiz-q { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: white; margin-bottom: 10px; }
+  .quiz-hint { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 30px; font-style: italic; }
+  .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quiz-opt {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px; padding: 14px; color: white; font-size: 0.95rem;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-opt:hover { background: rgba(255,255,255,0.22); transform: scale(1.02); }
+  .quiz-opt.correct { background: rgba(52,199,89,0.28); border-color: rgba(52,199,89,0.55); }
+  .quiz-opt.wrong { background: rgba(255,80,80,0.25); border-color: rgba(255,80,80,0.5); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); padding: 52px 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: white; direction: ltr; }
+  .footer-logo span { color: var(--violet-light); }
+  .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { text-decoration: none; color: rgba(255,255,255,0.4); font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+
+  /* ── LANG SWITCH ── */
+  body.en { direction: ltr; }
+  body.en .sec-tag { flex-direction: row; }
+  body.en .sec-tag::before { order: 0; }
+  body.en .sec-desc { text-align: left; }
+  .fa-text { display: block; }
+  .en-text { display: none; }
+  body.en .fa-text { display: none; }
+  body.en .en-text { display: block; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+  .fu { animation: fadeUp 0.7s ease both; animation-play-state: paused; }
+  .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.2s; }
+  .d3 { animation-delay: 0.3s; } .d4 { animation-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    nav { padding: 14px 20px; }
+    .nav-links a:not(.nav-cta):not(.lang-toggle) { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 56px 20px 44px; }
+    .hero-visual { height: 320px; }
+    .section { padding: 60px 20px; }
+    .sec-header { flex-direction: column; }
+    .quiz-section { padding: 64px 20px; }
+    footer { flex-direction: column; text-align: center; padding: 36px 20px; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Արի<span>Learn</span></div>
+  <div class="nav-links">
+    <a href="#alphabet"><span class="fa-text">الفبا</span><span class="en-text">Alphabet</span></a>
+    <a href="#lessons"><span class="fa-text">دروس</span><span class="en-text">Lessons</span></a>
+    <a href="#phrases"><span class="fa-text">عبارات</span><span class="en-text">Phrases</span></a>
+    <a href="#quiz"><span class="fa-text">تمرین</span><span class="en-text">Practice</span></a>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('fa')">فا</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <a href="#start" class="nav-cta">
+      <span class="fa-text">شروع رایگان</span>
+      <span class="en-text">Start Free</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="start">
+  <div class="hero-bg"></div>
+
+  <div class="hero-text fu">
+    <div class="hero-badge">
+      <span>🇦🇲</span>
+      <span class="fa-text">زبانی کهن · فرهنگی زنده</span>
+      <span class="en-text">Ancient Language · Living Culture</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="fa-text">ارمنی بیاموز</span>
+      <span class="en-text">Speak Armenian</span>
+      <span class="arm-word">Հայերեն</span>
+    </h1>
+
+    <p class="hero-sub-fa">
+      <span class="fa-text">یکی از کهن‌ترین زبان‌های جهان را از صفر تا مکالمه یاد بگیر — از الفبای منحصر‌به‌فرد تا گفتگوی روزمره با بومی‌زبانان ارمنستان.</span>
+      <span class="en-text">Master one of the world's oldest languages — from the unique 38-letter script to fluent everyday conversations with native speakers.</span>
+    </p>
+
+    <div class="hero-actions">
+      <a href="#lessons" class="btn-primary">
+        <span class="fa-text">شروع یادگیری</span>
+        <span class="en-text">Begin Journey</span>
+      </a>
+      <a href="#alphabet" class="btn-secondary">
+        <span class="fa-text">آشنایی با الفبا</span>
+        <span class="en-text">Explore Script</span>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">۳۸</div>
+        <div class="stat-label"><span class="fa-text">حرف منحصربه‌فرد</span><span class="en-text">Unique letters</span></div>
+      </div>
+      <div>
+        <div class="stat-num">7M+</div>
+        <div class="stat-label"><span class="fa-text">گویشور بومی</span><span class="en-text">Native speakers</span></div>
+      </div>
+      <div>
+        <div class="stat-num">1,600</div>
+        <div class="stat-label"><span class="fa-text">سال قدمت نوشتار</span><span class="en-text">Years of writing</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-visual-bg"></div>
+    <div class="hero-circles"></div>
+    <div class="float-card fu d2">
+      <div class="fc-flag">🇦🇲</div>
+      <div class="fc-arm">Բարի Գալուստ</div>
+      <div class="fc-fa">خوش آمدید</div>
+      <div class="fc-en">Welcome / Ba-ri Ga-lust</div>
+      <div class="fc-bar"><div class="fc-fill"></div></div>
+      <div class="fc-label"><span>پیشرفت امروز</span><span>68%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="sec-header fu">
+    <div>
+      <div class="sec-tag"><span class="fa-text">چرا ArīLearn؟</span><span class="en-text">Why ArīLearn</span></div>
+      <h2 class="sec-title">
+        <span class="fa-text">همه چیز برای<br>تسلط به ارمنی</span>
+        <span class="en-text">Everything to master<br>Armenian</span>
+      </h2>
+    </div>
+    <p class="sec-desc">
+      <span class="fa-text">ساخته‌شده توسط زبان‌شناسان و گویشوران بومی، برای فارسی‌زبانان کنجکاو در سراسر جهان.</span>
+      <span class="en-text">Built by linguists and native speakers for curious learners worldwide.</span>
+    </p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fu d1">
+      <div class="feature-icon">🔤</div>
+      <div class="feature-title"><span class="fa-text">تسلط به الفبا</span><span class="en-text">Script Mastery</span></div>
+      <div class="feature-desc"><span class="fa-text">۳۸ حرف الفبای ارمنی را با انیمیشن حرکت قلم و راهنمای تلفظ بیاموز.</span><span class="en-text">Learn all 38 letters with stroke animations and pronunciation guides.</span></div>
+    </div>
+    <div class="feature-card fu d2">
+      <div class="feature-icon">🎧</div>
+      <div class="feature-title"><span class="fa-text">صدای بومی</span><span class="en-text">Native Audio</span></div>
+      <div class="feature-desc"><span class="fa-text">هر کلمه توسط گویشوران بومی ایروان ضبط شده — با لهجه‌های شرقی و غربی.</span><span class="en-text">Every word voiced by native Yerevan speakers with Eastern and Western dialects.</span></div>
+    </div>
+    <div class="feature-card fu d3">
+      <div class="feature-icon">🧠</div>
+      <div class="feature-title"><span class="fa-text">تکرار فاصله‌دار</span><span class="en-text">Spaced Repetition</span></div>
+      <div class="feature-desc"><span class="fa-text">الگوریتم هوشمند کلمات را درست قبل از فراموش‌شدن نشان می‌دهد — ماندگاری دو برابر.</span><span class="en-text">Our algorithm surfaces words right before you forget them for double retention.</span></div>
+    </div>
+    <div class="feature-card fu d4">
+      <div class="feature-icon">📖</div>
+      <div class="feature-title"><span class="fa-text">دستور زبان عمیق</span><span class="en-text">Grammar Depth</span></div>
+      <div class="feature-desc"><span class="fa-text">توضیح شفاف ۷ حالت اسمی ارمنی، صرف فعل و ساختار جمله — با مثال‌های فارسی.</span><span class="en-text">Clear explanations of Armenian's 7 noun cases, verb conjugations and structure.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALPHABET -->
+<section class="section alpha-section" id="alphabet">
+  <div class="sec-header fu">
+    <div>
+      <div class="sec-tag"><span class="fa-text">الفبا</span><span class="en-text">The Script</span></div>
+      <h2 class="sec-title">
+        <span class="fa-text">الفبای ارمنی<br>۳۸ حرف زیبا</span>
+        <span class="en-text">The Armenian<br>Alphabet</span>
+      </h2>
+    </div>
+    <p class="sec-desc">
+      <span class="fa-text">ساخته‌شده توسط مسروپ ماشتوتس در سال ۴۰۵ میلادی — یکی از زیباترین دستگاه‌های نوشتاری جهان. روی هر حرف هاور کنید.</span>
+      <span class="en-text">Created by Mesrop Mashtots in 405 AD — one of the most elegant writing systems. Hover over any letter.</span>
+    </p>
+  </div>
+  <div class="alpha-grid">
+    <div class="ltr-card"><div class="la">Ա</div><div class="ll">A</div><div class="ls">ayb</div></div>
+    <div class="ltr-card"><div class="la">Բ</div><div class="ll">B</div><div class="ls">ben</div></div>
+    <div class="ltr-card"><div class="la">Գ</div><div class="ll">G</div><div class="ls">gim</div></div>
+    <div class="ltr-card"><div class="la">Դ</div><div class="ll">D</div><div class="ls">da</div></div>
+    <div class="ltr-card"><div class="la">Ե</div><div class="ll">E/Ye</div><div class="ls">yech</div></div>
+    <div class="ltr-card"><div class="la">Զ</div><div class="ll">Z</div><div class="ls">za</div></div>
+    <div class="ltr-card"><div class="la">Է</div><div class="ll">É</div><div class="ls">eh</div></div>
+    <div class="ltr-card"><div class="la">Ը</div><div class="ll">Ë</div><div class="ls">et</div></div>
+    <div class="ltr-card"><div class="la">Թ</div><div class="ll">T'</div><div class="ls">to</div></div>
+    <div class="ltr-card"><div class="la">Ժ</div><div class="ll">Zh</div><div class="ls">zhe</div></div>
+    <div class="ltr-card"><div class="la">Ի</div><div class="ll">I</div><div class="ls">ini</div></div>
+    <div class="ltr-card"><div class="la">Լ</div><div class="ll">L</div><div class="ls">liwn</div></div>
+    <div class="ltr-card"><div class="la">Խ</div><div class="ll">Kh</div><div class="ls">xeh</div></div>
+    <div class="ltr-card"><div class="la">Ծ</div><div class="ll">Ts</div><div class="ls">tsa</div></div>
+    <div class="ltr-card"><div class="la">Կ</div><div class="ll">K</div><div class="ls">ken</div></div>
+    <div class="ltr-card"><div class="la">Հ</div><div class="ll">H</div><div class="ls">ho</div></div>
+    <div class="ltr-card"><div class="la">Ձ</div><div class="ll">Dz</div><div class="ls">dza</div></div>
+    <div class="ltr-card"><div class="la">Ղ</div><div class="ll">Gh</div><div class="ls">ghad</div></div>
+    <div class="ltr-card"><div class="la">Ճ</div><div class="ll">Ch</div><div class="ls">jwhe</div></div>
+    <div class="ltr-card"><div class="la">Մ</div><div class="ll">M</div><div class="ls">men</div></div>
+    <div class="ltr-card"><div class="la">Յ</div><div class="ll">Y</div><div class="ls">yi</div></div>
+    <div class="ltr-card"><div class="la">Ն</div><div class="ll">N</div><div class="ls">now</div></div>
+    <div class="ltr-card"><div class="la">Շ</div><div class="ll">Sh</div><div class="ls">sha</div></div>
+    <div class="ltr-card"><div class="la">Ո</div><div class="ll">O/Vo</div><div class="ls">vo</div></div>
+    <div class="ltr-card"><div class="la">Չ</div><div class="ll">Ch'</div><div class="ls">cha</div></div>
+    <div class="ltr-card"><div class="la">Պ</div><div class="ll">P</div><div class="ls">peh</div></div>
+    <div class="ltr-card"><div class="la">Ջ</div><div class="ll">J</div><div class="ls">jheh</div></div>
+    <div class="ltr-card"><div class="la">Ռ</div><div class="ll">R̈</div><div class="ls">ra</div></div>
+    <div class="ltr-card"><div class="la">Ս</div><div class="ll">S</div><div class="ls">seh</div></div>
+    <div class="ltr-card"><div class="la">Վ</div><div class="ll">V</div><div class="ls">vev</div></div>
+    <div class="ltr-card"><div class="la">Տ</div><div class="ll">T</div><div class="ls">tiwn</div></div>
+    <div class="ltr-card"><div class="la">Ր</div><div class="ll">R</div><div class="ls">reh</div></div>
+    <div class="ltr-card"><div class="la">Ց</div><div class="ll">Ts'</div><div class="ls">tso</div></div>
+    <div class="ltr-card"><div class="la">Ու</div><div class="ll">U</div><div class="ls">yiwn</div></div>
+    <div class="ltr-card"><div class="la">Փ</div><div class="ll">P'</div><div class="ls">piwr</div></div>
+    <div class="ltr-card"><div class="la">Ք</div><div class="ll">K'</div><div class="ls">keh</div></div>
+    <div class="ltr-card"><div class="la">Օ</div><div class="ll">Ô</div><div class="ls">oh</div></div>
+    <div class="ltr-card"><div class="la">Ֆ</div><div class="ll">F</div><div class="ls">feh</div></div>
+  </div>
+</section>
+
+<!-- LESSONS -->
+<section class="section lessons-section" id="lessons">
+  <div class="sec-header fu">
+    <div>
+      <div class="sec-tag"><span class="fa-text">برنامه درسی</span><span class="en-text">Curriculum</span></div>
+      <h2 class="sec-title">
+        <span class="fa-text">مسیرهای یادگیری<br>گام‌به‌گام</span>
+        <span class="en-text">Structured<br>Learning Paths</span>
+      </h2>
+    </div>
+    <p class="sec-desc">
+      <span class="fa-text">با سرعت خودت پیش برو — از کاملاً مبتدی تا مکالمه روان.</span>
+      <span class="en-text">Progress at your own pace from complete beginner to fluent conversations.</span>
+    </p>
+  </div>
+
+  <div class="lessons-grid">
+    <div class="lesson-card">
+      <span class="lv-badge lv-beginner"><span class="fa-text">مبتدی</span><span class="en-text">Beginner</span></span>
+      <div class="lesson-icon">🔤</div>
+      <div class="lesson-title"><span class="fa-text">الفبا و تلفظ</span><span class="en-text">Alphabet & Sounds</span></div>
+      <div class="lesson-desc"><span class="fa-text">تمام ۳۸ حرف، صداها و نحوه نوشتن آن‌ها — شامل صامت‌های منحصربه‌فرد ارمنی.</span><span class="en-text">Master all 38 letters, their sounds and how to write them including unique aspirated consonants.</span></div>
+      <div class="lesson-meta"><span>📚 <span class="fa-text">۱۲ درس</span><span class="en-text">12 lessons</span></span><span>⏱ 3–4h</span><span>🎯 <span class="fa-text">رایگان</span><span class="en-text">Free</span></span></div>
+    </div>
+    <div class="lesson-card">
+      <span class="lv-badge lv-beginner"><span class="fa-text">مبتدی</span><span class="en-text">Beginner</span></span>
+      <div class="lesson-icon">👋</div>
+      <div class="lesson-title"><span class="fa-text">سلام و احوال‌پرسی</span><span class="en-text">Greetings & Basics</span></div>
+      <div class="lesson-desc"><span class="fa-text">سلام، خداحافظ، اعداد، رنگ‌ها، روزهای هفته — همه چیز برای اولین مکالمه.</span><span class="en-text">Hello, goodbye, numbers, colors, days of the week — survive your first conversation.</span></div>
+      <div class="lesson-meta"><span>📚 <span class="fa-text">۱۸ درس</span><span class="en-text">18 lessons</span></span><span>⏱ 5–6h</span><span>🎯 <span class="fa-text">رایگان</span><span class="en-text">Free</span></span></div>
+    </div>
+    <div class="lesson-card">
+      <span class="lv-badge lv-inter"><span class="fa-text">متوسط</span><span class="en-text">Intermediate</span></span>
+      <div class="lesson-icon">🏗️</div>
+      <div class="lesson-title"><span class="fa-text">پایه‌های دستور زبان</span><span class="en-text">Grammar Foundations</span></div>
+      <div class="lesson-desc"><span class="fa-text">صرف اسم در ۷ حالت، زمان فعل (حال، گذشته، آینده) و ساختن جملات پیچیده.</span><span class="en-text">Noun declension across 7 cases, verb tenses, and building your first complex sentences.</span></div>
+      <div class="lesson-meta"><span>📚 <span class="fa-text">۲۴ درس</span><span class="en-text">24 lessons</span></span><span>⏱ 8–10h</span><span>🌟 Pro</span></div>
+    </div>
+    <div class="lesson-card">
+      <span class="lv-badge lv-inter"><span class="fa-text">متوسط</span><span class="en-text">Intermediate</span></span>
+      <div class="lesson-icon">🗺️</div>
+      <div class="lesson-title"><span class="fa-text">سفر و زندگی روزمره</span><span class="en-text">Travel & Daily Life</span></div>
+      <div class="lesson-desc"><span class="fa-text">در ایروان راحت باش: رستوران، بازار، حمل‌ونقل، هتل و راهنمایی گرفتن.</span><span class="en-text">Navigate Yerevan: restaurants, markets, transport, hotels, asking for directions.</span></div>
+      <div class="lesson-meta"><span>📚 <span class="fa-text">۲۰ درس</span><span class="en-text">20 lessons</span></span><span>⏱ 6–7h</span><span>🌟 Pro</span></div>
+    </div>
+    <div class="lesson-card">
+      <span class="lv-badge lv-adv"><span class="fa-text">پیشرفته</span><span class="en-text">Advanced</span></span>
+      <div class="lesson-icon">📜</div>
+      <div class="lesson-title"><span class="fa-text">فرهنگ و ادبیات</span><span class="en-text">Culture & Literature</span></div>
+      <div class="lesson-desc"><span class="fa-text">خواندن شعر کلاسیک ارمنی، افسانه‌های عامیانه و نثر مدرن با توضیحات.</span><span class="en-text">Read Armenian poetry, folk tales and modern prose with annotations.</span></div>
+      <div class="lesson-meta"><span>📚 <span class="fa-text">۳۰ درس</span><span class="en-text">30 lessons</span></span><span>⏱ 12h+</span><span>🌟 Pro</span></div>
+    </div>
+    <div class="lesson-card">
+      <span class="lv-badge lv-adv"><span class="fa-text">پیشرفته</span><span class="en-text">Advanced</span></span>
+      <div class="lesson-icon">🗣️</div>
+      <div class="lesson-title"><span class="fa-text">مکالمه روان</span><span class="en-text">Conversation Fluency</span></div>
+      <div class="lesson-desc"><span class="fa-text">بیان نظر، درک لهجه‌های منطقه‌ای و مکالمه طبیعی درباره موضوعات پیچیده.</span><span class="en-text">Express opinions, understand regional accents, hold natural complex conversations.</span></div>
+      <div class="lesson-meta"><span>📚 <span class="fa-text">۲۸ درس</span><span class="en-text">28 lessons</span></span><span>⏱ 10h+</span><span>🌟 Pro</span></div>
+    </div>
+  </div>
+
+  <div class="progress-box">
+    <div class="progress-box-title"><span class="fa-text">پیشرفت یادگیری شما</span><span class="en-text">Your Learning Progress</span></div>
+    <div class="prog-item">
+      <div class="prog-hd"><span class="prog-name"><span class="fa-text">تسلط به الفبا</span><span class="en-text">Alphabet Mastery</span></span><span class="prog-pct">87%</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:87%"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-hd"><span class="prog-name"><span class="fa-text">واژگان پایه (۵۰۰ کلمه)</span><span class="en-text">Basic Vocabulary</span></span><span class="prog-pct">52%</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:52%"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-hd"><span class="prog-name"><span class="fa-text">مبانی دستور زبان</span><span class="en-text">Grammar Fundamentals</span></span><span class="prog-pct">34%</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:34%"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-hd"><span class="prog-name"><span class="fa-text">درک شنیداری</span><span class="en-text">Listening Comprehension</span></span><span class="prog-pct">21%</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:21%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHRASES -->
+<section class="section phrases-section" id="phrases">
+  <div class="sec-header fu">
+    <div>
+      <div class="sec-tag"><span class="fa-text">عبارات ضروری</span><span class="en-text">Essential Phrases</span></div>
+      <h2 class="sec-title">
+        <span class="fa-text">از همان روز اول<br>حرف بزن</span>
+        <span class="en-text">Start speaking<br>from day one</span>
+      </h2>
+    </div>
+    <p class="sec-desc">
+      <span class="fa-text">روی هر کارت کلیک کن تا تلفظ بومی را بشنوی.</span>
+      <span class="en-text">Tap any card to hear native pronunciation.</span>
+    </p>
+  </div>
+  <div class="phrases-grid">
+    <div class="phrase-card">
+      <div class="phrase-cat"><span class="fa-text">سلام</span><span class="en-text">Greeting</span></div>
+      <div class="phrase-arm">Բարև Ձեզ</div>
+      <div class="phrase-trans">Barev Dzez</div>
+      <div class="phrase-fa">سلام (رسمی)</div>
+      <div class="phrase-en">Hello (formal)</div>
+      <div class="phrase-play">▶</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-cat"><span class="fa-text">تشکر</span><span class="en-text">Gratitude</span></div>
+      <div class="phrase-arm">Շնորհակալ եմ</div>
+      <div class="phrase-trans">Shnorhakal yem</div>
+      <div class="phrase-fa">ممنونم</div>
+      <div class="phrase-en">Thank you</div>
+      <div class="phrase-play">▶</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-cat"><span class="fa-text">سوال</span><span class="en-text">Asking</span></div>
+      <div class="phrase-arm">Ինչ է սա?</div>
+      <div class="phrase-trans">Inch e sa?</div>
+      <div class="phrase-fa">این چیست؟</div>
+      <div class="phrase-en">What is this?</div>
+      <div class="phrase-play">▶</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-cat"><span class="fa-text">خداحافظی</span><span class="en-text">Farewell</span></div>
+      <div class="phrase-arm">Ցտեսություն</div>
+      <div class="phrase-trans">Tstesutyun</div>
+      <div class="phrase-fa">خداحافظ</div>
+      <div class="phrase-en">Goodbye</div>
+      <div class="phrase-play">▶</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-cat"><span class="fa-text">عذرخواهی</span><span class="en-text">Apology</span></div>
+      <div class="phrase-arm">Կներեք</div>
+      <div class="phrase-trans">Knerek</div>
+      <div class="phrase-fa">ببخشید</div>
+      <div class="phrase-en">Excuse me / Sorry</div>
+      <div class="phrase-play">▶</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-cat"><span class="fa-text">فهم</span><span class="en-text">Comprehension</span></div>
+      <div class="phrase-arm">Չեմ հասկանում</div>
+      <div class="phrase-trans">Chem haskanum</div>
+      <div class="phrase-fa">نمی‌فهمم</div>
+      <div class="phrase-en">I don't understand</div>
+      <div class="phrase-play">▶</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-cat"><span class="fa-text">غذا</span><span class="en-text">Food</span></div>
+      <div class="phrase-arm">Շատ համեղ է</div>
+      <div class="phrase-trans">Shat hameghe</div>
+      <div class="phrase-fa">خیلی خوشمزه‌ست</div>
+      <div class="phrase-en">It's very delicious</div>
+      <div class="phrase-play">▶</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-cat"><span class="fa-text">فرهنگ</span><span class="en-text">Culture</span></div>
+      <div class="phrase-arm">Կենաց!</div>
+      <div class="phrase-trans">Kenats!</div>
+      <div class="phrase-fa">به سلامتی!</div>
+      <div class="phrase-en">Cheers!</div>
+      <div class="phrase-play">▶</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-title fu">
+    <span class="fa-text">دانش خود را بیازما</span>
+    <span class="en-text">Test Your Knowledge</span>
+  </div>
+  <p class="quiz-subtitle fu d1">
+    <span class="fa-text">کوییزهای تعاملی بعد از هر درس، آنچه آموخته‌ای را تثبیت می‌کند.</span>
+    <span class="en-text">Interactive mini-quizzes after each lesson reinforce what you've learned.</span>
+  </p>
+  <div class="quiz-box fu d2">
+    <div class="quiz-q" id="q-letter">Ա</div>
+    <div class="quiz-hint" id="q-hint">این حرف ارمنی چه صدایی دارد؟ / What sound does this Armenian letter make?</div>
+    <div class="quiz-opts" id="q-options"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Արի<span>Learn</span></div>
+  <div class="footer-copy">
+    <span class="fa-text">© ۲۰۲۵ ArīLearn · آموزش ارمنی به جهانیان</span>
+    <span class="en-text">© 2025 ArīLearn · Bringing Armenian to the World</span>
+  </div>
+  <div class="footer-links">
+    <a href="#"><span class="fa-text">درباره ما</span><span class="en-text">About</span></a>
+    <a href="#"><span class="fa-text">وبلاگ</span><span class="en-text">Blog</span></a>
+    <a href="#"><span class="fa-text">جامعه</span><span class="en-text">Community</span></a>
+    <a href="#"><span class="fa-text">حریم خصوصی</span><span class="en-text">Privacy</span></a>
+  </div>
+</footer>
+
+<script>
+  // ── LANG SWITCH ──
+  function setLang(lang) {
+    document.body.classList.toggle('en', lang === 'en');
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  }
+
+  // ── QUIZ ──
+  const quizData = [
+    { letter: 'Ա', correct: 'A (ayb)', options: ['B (ben)', 'A (ayb)', 'G (gim)', 'D (da)'] },
+    { letter: 'Բ', correct: 'B (ben)', options: ['A (ayb)', 'G (gim)', 'B (ben)', 'D (da)'] },
+    { letter: 'Հ', correct: 'H (ho)',  options: ['M (men)', 'H (ho)', 'N (now)', 'Z (za)'] },
+    { letter: 'Մ', correct: 'M (men)', options: ['H (ho)', 'S (seh)', 'M (men)', 'N (now)'] },
+    { letter: 'Ս', correct: 'S (seh)', options: ['S (seh)', 'V (vev)', 'T (tiwn)', 'R (reh)'] },
+  ];
+  let cur = 0;
+
+  function renderQ() {
+    const q = quizData[cur];
+    document.getElementById('q-letter').textContent = q.letter;
+    document.getElementById('q-options').innerHTML = q.options.map(opt =>
+      `<button class="quiz-opt" onclick="pick(this,${opt===q.correct})">${opt}</button>`
+    ).join('');
+  }
+
+  function pick(btn, ok) {
+    document.querySelectorAll('.quiz-opt').forEach(o => o.disabled = true);
+    btn.classList.add(ok ? 'correct' : 'wrong');
+    if (!ok) {
+      document.querySelectorAll('.quiz-opt').forEach(o => {
+        if (o.textContent === quizData[cur].correct) o.classList.add('correct');
+      });
+    }
+    setTimeout(() => { cur = (cur + 1) % quizData.length; renderQ(); }, 1500);
+  }
+
+  renderQ();
+
+  // ── FADE UP ──
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.style.animationPlayState = 'running'; });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fu').forEach(el => { el.style.animationPlayState = 'paused'; obs.observe(el); });
+</script>
+</body>
+</html>
